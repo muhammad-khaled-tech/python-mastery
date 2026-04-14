@@ -1371,15 +1371,21 @@ footer {
   header {
     padding: 0 1rem !important;
     .search {
+      flex: 0 !important;
+      width: auto !important;
       margin: 0 0.5rem !important;
       .search-button p {
         display: none !important; // Hide "Search" text on mobile
       }
       .search-button {
-        padding: 0.35rem !important;
+        padding: 0 !important;
         justify-content: center !important;
         width: 38px !important;
+        height: 38px !important;
         border-radius: 50% !important;
+        svg {
+          margin: 0 !important;
+        }
       }
     }
   }
