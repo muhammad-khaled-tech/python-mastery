@@ -1,0 +1,31 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Quartz
+public/
+.quartz-cache/
+.replit
+replit.nix
+prof/
+
+# Build
+tsconfig.tsbuildinfo
+dist/
+build/
+*.bak
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+.obsidian
+
+# Project-specific cleanup remainders
+new python content/
+Angular-elite vault/
+scratch/
+AGENT_INSTRUCTIONS_Django_Vault_Redesign.md

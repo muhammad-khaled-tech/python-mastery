@@ -1,0 +1,57 @@
+@use "../../styles/variables.scss" as *;
+
+.toc {
+  display: flex; flex-direction: column;
+  overflow-y: hidden; min-height: 1.4rem; flex: 0 0.5 auto;
+  background: var(--toc-bg, rgba(22,27,34,0.35));
+  border: 1px solid var(--lightgray);
+  border-radius: 10px; padding: 1em 1.2em; margin-bottom: 1em;
+  transition: background 0.3s ease, border-color 0.3s ease;
+
+  &:has(button.toc-header.collapsed) { flex: 0 1 1.4rem; }
+}
+
+button.toc-header {
+  background-color: transparent; border: none;
+  text-align: inherit; cursor: pointer; padding: 0;
+  color: var(--secondary); display: flex; align-items: center; width: 100%;
+
+  & h3 {
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--secondary); display: inline-block; margin: 0;
+  }
+  & .fold { margin-inline-start: 0.5rem; transition: transform 0.3s ease; opacity: 0.8; }
+  &.collapsed .fold { transform: rotateZ(-90deg); }
+}
+
+ul.toc-content, ul.toc-content.overflow {
+  list-style: none; position: relative;
+  margin: 0.6rem 0 0 0; padding: 0;
+  max-height: calc(100% - 2rem); overscroll-behavior: contain;
+
+  a {
+    display: block; padding: 4px 0; padding-inline-end: 0.8em;
+    font-size: 0.84rem; color: var(--darkgray); text-decoration: none;
+    border-radius: 4px; border-inline-end: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease, opacity 0.25s ease;
+    opacity: 0.45;                // Dimmed by default
+    line-height: 1.55;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+
+    &:hover { opacity: 0.8; color: var(--secondary); }
+
+    // Active: heading is in viewport
+    &.in-view {
+      opacity: 1;
+      color: var(--secondary);
+      border-inline-end-color: var(--secondary);
+    }
+  }
+
+  // RTL depth indentation (indent from right)
+  .depth-0 { padding-inline-start: 0; }
+  .depth-1 { padding-inline-start: 1rem; }
+  .depth-2 { padding-inline-start: 2rem; }
+  .depth-3 { padding-inline-start: 3rem; }
+  .depth-4 { padding-inline-start: 4rem; }
+}
