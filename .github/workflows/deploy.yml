@@ -6,6 +6,8 @@ on:
       - main
       - master
       - v4
+  workflow_dispatch:
+
  
 permissions:
   contents: read
