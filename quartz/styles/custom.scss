@@ -854,6 +854,7 @@ table {
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid var(--lightgray);
+  display: table; // Default to table
 
   th {
     background: var(--table-header-bg);
@@ -863,6 +864,7 @@ table {
     padding: 0.8em 1em;
     border-bottom: 2px solid var(--secondary);
     unicode-bidi: plaintext;
+    white-space: nowrap; // Prevent header wrapping in docs
   }
   td {
     padding: 0.7em 1em;
@@ -883,12 +885,17 @@ table {
       border-bottom: none;
     }
   }
-  td code,
-  th code {
-    direction: ltr;
-    unicode-bidi: isolate;
-  }
 }
+
+// Wrapper for responsive tables (Quartz often adds a div or we target table directly)
+.table-container, 
+table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 
 // ── Horizontal Rule ─────────────────────────────────────────
 
@@ -1335,67 +1342,98 @@ footer {
 @media (max-width: 800px) {
   .sidebar.left {
     position: fixed !important;
-    top: 0 !important;
-    inset-inline-end: 0 !important;
-    height: 100vh !important;
+    top: 56px !important; // Start below the header
+    inset-inline-start: 0 !important; // RTL Start (Right Side)
+    height: calc(100vh - 56px) !important;
     width: 280px !important;
-    z-index: 200 !important;
-    transform: translateX(100%) !important;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    padding-top: 56px;
+    z-index: 2100 !important;
+    transform: translateX(120%) !important; // Push it off the screen to the RIGHT
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    padding: 1.5rem !important;
+    background: var(--bg-primary) !important;
+    border: none !important;
+    border-inline-end: 1px solid var(--lightgray) !important;
+    box-shadow: none !important;
   }
 
+  // When open
+  #sidebar-toggle.active + .sidebar.left,
   .sidebar.left.open,
-  body.lock-scroll .sidebar.left {
+  body[data-mobile-sidebar="open"] .sidebar.left {
     transform: translateX(0%) !important;
-    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.4);
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.5) !important;
   }
 
   .sidebar.right {
     display: none !important;
   }
 
-  .page > #quartz-body {
+  header {
+    padding: 0 1rem !important;
+    .search {
+      margin: 0 0.5rem !important;
+      .search-button p {
+        display: none !important; // Hide "Search" text on mobile
+      }
+      .search-button {
+        padding: 0.35rem !important;
+        justify-content: center !important;
+        width: 38px !important;
+        border-radius: 50% !important;
+      }
+    }
+  }
+
+  #quartz-body {
     grid-template-columns: 1fr !important;
     grid-template-areas:
       "grid-header"
       "grid-center"
       "grid-footer" !important;
+    column-gap: 0 !important;
+  }
+
+  .center {
+    padding: 1.5rem 1rem !important;
   }
 
   html {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   h1 {
-    font-size: 1.7rem;
+    font-size: 1.8rem;
+    line-height: 1.25;
   }
-  h2 {
-    font-size: 1.35rem;
-  }
-  h3 {
-    font-size: 1.15rem;
+  
+  .article-title {
+    font-size: 1.9rem;
   }
 
   pre {
-    padding: 0.8em 1em;
-    font-size: 0.85em;
+    padding: 0.8em !important;
+    font-size: 0.82em;
+    margin: 1rem -1rem !important; // Bleed to edges
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
   }
 
   .callout {
-    padding: 0.8em 1em;
+    margin: 1rem -1rem !important; // Bleed to edges
+    border-radius: 0 !important;
+    padding: 0.8rem 1.2rem !important;
   }
 
   table {
-    display: block;
-    overflow-x: auto;
-    th,
-    td {
-      padding: 0.5em 0.7em;
-      font-size: 0.9em;
+    display: block; // Force block for overflow
+    font-size: 0.85em;
+    th, td {
+      padding: 0.6em 0.8em;
     }
   }
 }
+
 
 // ══════════════════════════════════════════════════════════════
 //  ✨  MICRO-ANIMATIONS & TRANSITIONS
